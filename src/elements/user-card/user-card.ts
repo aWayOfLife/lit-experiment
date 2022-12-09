@@ -41,7 +41,7 @@ export class UserCardElement extends LitElement {
     @property({type: String})
     name: string = ''
     @property({type: String})
-    role: string = ''
+    designation: string = ''
 
     render() {
         return html`
@@ -50,7 +50,7 @@ export class UserCardElement extends LitElement {
             <div class='user-card-details'>
                 <div>
                     <div class='user-card-name'>${this.name}</div>
-                    <div class='user-card-role'>${this.role}</div>
+                    <div class='user-card-role'>${this.designation}</div>
                 </div>
                 <action-button @click=${this._handleAddClick}>
                     <md-icon class='action-button-icon'>add</md-icon>
