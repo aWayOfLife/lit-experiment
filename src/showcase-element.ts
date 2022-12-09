@@ -20,7 +20,9 @@ export class ShowcaseElement extends LitElement {
   render() {
     return html`
       <div class="showcase">
-        <user-card name="Katrina Fox" @cardClick=${this._handleCardClick} @addClick=${this._handleAddClick} designation="Senior Frontend Developer" imageUrl=${this.imageUrl}></user-card>
+        <div class="showcase-item">
+          <user-card name="Katrina Fox" @cardClick=${this._handleCardClick} @addClick=${this._handleAddClick} designation="Senior Frontend Developer" imageUrl=${this.imageUrl}></user-card>
+        </div>
       </div>
     `
   }
