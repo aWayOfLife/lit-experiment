@@ -1,15 +1,36 @@
-import { LitElement, html } from 'lit'
+import { LitElement, html, css } from 'lit'
 import { customElement } from 'lit/decorators.js'
 
 @customElement('showcase-element')
 export class ShowcaseElement extends LitElement {
+  static styles = css`
+        .showcase {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+        }
+        .showcase-item {
+          display: grid;
+          place-items: center;
+        }
+    `;
 
+  imageUrl = "https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
   render() {
     return html`
-      <div>
-        <user-card name="Katrina Fox" designation="Senior Frontend Developer" imageUrl="https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"></user-card>
+      <div class="showcase">
+        <user-card name="Katrina Fox" @cardClick=${this._handleCardClick} @addClick=${this._handleAddClick} designation="Senior Frontend Developer" imageUrl=${this.imageUrl}></user-card>
       </div>
     `
+  }
+
+  private _handleCardClick(event: Event) {
+    console.log('card click', event)
+  }
+
+  private _handleAddClick(event: Event) {
+    console.log('add click', event)
   }
 }
 
