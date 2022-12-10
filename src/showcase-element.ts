@@ -56,6 +56,9 @@ export class ShowcaseElement extends LitElement {
         <div class="showcase-item">
           <slots-viewer .slotViewerData=${this.slotViewerData}></slots-viewer>
         </div>
+        <div class="showcase-item">
+          <audio-message></audio-message>
+        </div>
       </div>
     `
   }

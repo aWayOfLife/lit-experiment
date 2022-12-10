@@ -8,7 +8,19 @@ export class AudioMessageElement extends LitElement {
 
     render() {
         return html`
+            <div class='audio-message'>
+                <action-button buttonIcon='play_arrow'></action-button>
+                <div class='waveform'>
+                    ${Array(38).fill(0).map((_:number, i:number)=> this._getWave(i))}
+                </div>
+            </div>
         `
+    }
+
+    private _getWave(index: number) {
+            return html`
+                <div key=${index} class='wave'></div>
+            `   
     }
 }
 
