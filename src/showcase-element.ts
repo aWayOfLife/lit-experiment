@@ -21,19 +21,19 @@ export class ShowcaseElement extends LitElement {
   @state()
   bottomNavMenuItems: BottomNavMenuItem[] = [
     {
-      icon: 'home',
+      icon: 'door_sliding',
       isActive: true
     },
     {
-      icon: 'home',
+      icon: 'shopping_basket',
       isActive: false
     },
     {
-      icon: 'home',
+      icon: 'margin',
       isActive: false
     },
     {
-      icon: 'home',
+      icon: 'dns',
       isActive: false
     }
   ]

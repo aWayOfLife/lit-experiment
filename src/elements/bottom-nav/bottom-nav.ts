@@ -24,7 +24,7 @@ export class BottomNavElement extends LitElement {
 
     private _generateMenuItemTemplate(menuItem: BottomNavMenuItem, index: number) {
         return html`
-            <md-icon key=${index} class=${menuItem.isActive ? 'active': ''} @click=${this._handleMenuItemClick}>home</md-icon>
+            <mat-icon key=${index} class=${menuItem.isActive ? 'active': ''} @click=${this._handleMenuItemClick} icon=${menuItem.icon}></mat-icon>
         `
     }
 

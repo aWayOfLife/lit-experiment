@@ -21,7 +21,7 @@ export class UserCardElement extends LitElement {
                     <div class='user-card-name'>${this.name}</div>
                     <div class='user-card-role'>${this.designation}</div>
                 </div>
-                <action-button @click=${this._handleAddClick} buttonIcon="add_outlined_icon">
+                <action-button @click=${this._handleAddClick} buttonIcon="add">
                 </action-button>
             </div>
         </div>
