@@ -1,3 +1,2 @@
-export * from './components/components'
-
-export * from './core/material-icons'
+export * from './elements/elements'
+export * from './shared/material-icons'
