@@ -47,6 +47,9 @@ export class ShowcaseElement extends LitElement {
         <div class="showcase-item">
           <bottom-nav .menuItems=${this.bottomNavMenuItems} @bottomNavActiveMenuItemChange=${this._handleBottomNavActiveMenuItemChange}></bottom-nav>
         </div>
+        <div class="showcase-item">
+          <mat-icon icon="add"></mat-icon>
+        </div>
       </div>
     `
   }
