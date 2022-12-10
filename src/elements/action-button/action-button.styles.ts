@@ -12,7 +12,7 @@ export const actionButtonStyles = css`
             border: unset;
             cursor: pointer;
         }
-        ::slotted(*) {
+        .action-button-icon {
             color: white;
             font-size: 24px;
         }
