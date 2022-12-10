@@ -16,15 +16,30 @@ export const bottomNavStyles = css`
         justify-content: space-between;
         width: 100%;
     }
-    .bottom-nav-menu-items md-icon {
+    .bottom-nav-menu-items mat-icon {
         font-size: 20px;
         padding-bottom: 4px;
-        border-bottom: 2px solid transparent;
         cursor: pointer;
         color: #cccccc;
+        position: relative;
     }
-    .bottom-nav-menu-items md-icon.active {
-        border-bottom: 2px solid #2caffe;
+    .bottom-nav-menu-items mat-icon::after {
+        background: none no-repeat scroll 0 0 transparent;
+        bottom: 0;
+        content: "";
+        display: block;
+        height: 2px;
+        left: 50%;
+        position: absolute;
+        background: #2caffe;
+        transition: width 0.3s ease 0s, left 0.3s ease 0s;
+        width: 0;
+    }
+    .bottom-nav-menu-items mat-icon.active {
         color: #202020;
+    }
+    .bottom-nav-menu-items mat-icon.active::after {
+        width: 100%; 
+        left: 0; 
     }
 `
