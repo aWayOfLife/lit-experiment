@@ -26,6 +26,7 @@ export const userCardStyles = css`
 .user-card-name {
     font-size: 20px;
     color: #202020;
+    font-weight: 500;
 }
 .user-card-role {
     font-size: 14px;

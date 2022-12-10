@@ -1,6 +1,7 @@
 import { LitElement, html, css } from 'lit'
 import { customElement, state } from 'lit/decorators.js'
-import { BottomNavMenuItem } from './elements/elements';
+import moment from 'moment';
+import { BottomNavMenuItem, SlotViewerData } from './elements/elements';
 
 @customElement('showcase-element')
 export class ShowcaseElement extends LitElement {
@@ -37,6 +38,11 @@ export class ShowcaseElement extends LitElement {
       isActive: false
     }
   ]
+
+  slotViewerData: SlotViewerData = {
+    date: moment(),
+    slots: [true, true, false, true, false, true, true, false, true, false, false, true, true, true, true, false, true, false, true, true, true, false, false, true]
+  }
   imageUrl = "https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
   render() {
     return html`
@@ -46,6 +52,9 @@ export class ShowcaseElement extends LitElement {
         </div>
         <div class="showcase-item">
           <bottom-nav .menuItems=${this.bottomNavMenuItems} @bottomNavActiveMenuItemChange=${this._handleBottomNavActiveMenuItemChange}></bottom-nav>
+        </div>
+        <div class="showcase-item">
+          <slots-viewer .slotViewerData=${this.slotViewerData}></slots-viewer>
         </div>
       </div>
     `
