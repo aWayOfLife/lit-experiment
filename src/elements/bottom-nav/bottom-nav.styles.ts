@@ -21,8 +21,10 @@ export const bottomNavStyles = css`
         padding-bottom: 4px;
         border-bottom: 2px solid transparent;
         cursor: pointer;
+        color: #cccccc;
     }
     .bottom-nav-menu-items md-icon.active {
         border-bottom: 2px solid #2caffe;
+        color: #202020;
     }
 `
