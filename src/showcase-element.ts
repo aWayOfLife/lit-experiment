@@ -6,16 +6,44 @@ import { AudioMessageData, BottomNavMenuItem, SlotViewerData } from './elements/
 @customElement('showcase-element')
 export class ShowcaseElement extends LitElement {
   static styles = css`
-    .showcase {
-      padding: 20px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .showcase-item {
+    :host {
+      width: 100%;
       display: grid;
       place-items: center;
+    }
+    .showcase-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 36px;
+      padding: 8px;
+    }
+    .showcase-introduction .showcase-title {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+    .showcase-introduction .showcase-description {
+      font-size: 16px;
+      color: #7d7d7d;
+    }
+    .showcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+    }
+    .showcase-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+    }
+    @media only screen and (max-width: 425px) {
+      .showcase-introduction {
+        width: 360px;
+        margin: auto;
+        margin-top: 40px;
+      }
     }
   `;
 
@@ -55,18 +83,20 @@ export class ShowcaseElement extends LitElement {
 
   render() {
     return html`
-      <div class="showcase">
-        <div class="showcase-item">
-          <user-card name="Katrina Fox" @cardClick=${this._handleCardClick} @addClick=${this._handleAddClick} designation="Senior Frontend Developer" imageUrl=${this.imageUrl}></user-card>
+      <div class="showcase-wrapper">
+        <div class="showcase-introduction">
+          <div class="showcase-title">Made with Lit</div>
+          <div class="showcase-description">Lit components are built on top of web components, so the browser treats them exactly like built-in elements.</div>
         </div>
-        <div class="showcase-item">
-          <bottom-nav .menuItems=${this.bottomNavMenuItems} @bottomNavActiveMenuItemChange=${this._handleBottomNavActiveMenuItemChange}></bottom-nav>
-        </div>
-        <div class="showcase-item">
-          <slots-viewer .slotViewerData=${this.slotViewerData}></slots-viewer>
-        </div>
-        <div class="showcase-item">
-          <audio-message @playToggle=${this._handlePlayToggle} .audioMessageData=${this.audioMessageData}></audio-message>
+        <div class="showcase">
+          <div class="showcase-item">
+            <user-card name="Katrina Fox" @cardClick=${this._handleCardClick} @addClick=${this._handleAddClick} designation="Senior Frontend Developer" imageUrl=${this.imageUrl}></user-card>
+          </div>
+          <div class="showcase-item">
+            <slots-viewer .slotViewerData=${this.slotViewerData}></slots-viewer>
+            <audio-message @playToggle=${this._handlePlayToggle} .audioMessageData=${this.audioMessageData}></audio-message>
+            <bottom-nav .menuItems=${this.bottomNavMenuItems} @bottomNavActiveMenuItemChange=${this._handleBottomNavActiveMenuItemChange}></bottom-nav>
+          </div>
         </div>
       </div>
     `;
