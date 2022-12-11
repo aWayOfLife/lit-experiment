@@ -53,7 +53,7 @@ export class ShowcaseElement extends LitElement {
       1, 1, 2, 5, 3, 2, 5, 4, 4, 6, 3, 7, 8, 4, 8, 6, 7, 6, 4, 2, 5, 4, 4, 6, 3, 7, 3, 1, 3, 2, 3, 5, 6, 8, 4, 3, 3, 5, 1, 2, 2, 2, 1, 1
     ],
     isPlaying: false
-  }
+  } as AudioMessageData
 
   imageUrl = "https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
 
@@ -81,15 +81,14 @@ export class ShowcaseElement extends LitElement {
     if (this.audioMessageData.isPlaying) {
       clearInterval(this.playInterval);
       this.playInterval = null;
-      this.audioMessageData = JSON.parse(JSON.stringify({...this.audioMessageData, isPlaying: false}))
+      this.audioMessageData = {...this.audioMessageData, isPlaying: false}
     } else {
-      this.audioMessageData = JSON.parse(JSON.stringify({...this.audioMessageData, isPlaying: true}))
+      this.audioMessageData = {...this.audioMessageData, isPlaying: true}
       this.playInterval = setInterval(() => {
-        console.log('here');
-        this.audioMessageData = JSON.parse(JSON.stringify({...this.audioMessageData, elapsed: (this.audioMessageData.elapsed || 0) + 1 }))
-        if (this.audioMessageData.elapsed as number >= (this.audioMessageData.duration as number)) {
+        this.audioMessageData = {...this.audioMessageData, elapsed: ((this.audioMessageData.elapsed || 0) + 1) }
+        if (this.audioMessageData.elapsed || 0 >= (this.audioMessageData.duration || 1)) {
           clearInterval(this.playInterval)
-          this.audioMessageData = JSON.parse(JSON.stringify({...this.audioMessageData, elapsed: 0 }))
+          this.audioMessageData = {...this.audioMessageData, elapsed: 0 }
         }
       }, 200)
     }
