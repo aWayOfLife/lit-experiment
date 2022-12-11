@@ -4,11 +4,11 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   build: {
     lib: {
-      entry: 'src/showcase-element.ts',
+      entry: 'src/index.ts',
       formats: ['es'],
     },
     rollupOptions: {
-      external: /^lit/,
+      // external: /^lit/,
     },
   },
 });
