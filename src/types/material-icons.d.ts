@@ -1,1 +1,0 @@
-declare module 'material-icon-component/md-icon.js'

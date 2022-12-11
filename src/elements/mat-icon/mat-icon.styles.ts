@@ -17,7 +17,7 @@ export const matIconStyles = css`
         justify-content:center;
     }
     .mat-icon {
-        font-family: 'Material Icons Outlined', 'Material Icons';
+        font-family: 'Material Icons Round', 'Material Icons';
         font-weight: normal;
         font-style: normal;
         font-size: 1em;
