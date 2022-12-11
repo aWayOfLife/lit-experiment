@@ -1,61 +1,57 @@
-import { LitElement, html, css } from 'lit'
-import { customElement, state } from 'lit/decorators.js'
+import { LitElement, html, css } from 'lit';
+import { customElement, state } from 'lit/decorators.js';
 import moment from 'moment';
 import { AudioMessageData, BottomNavMenuItem, SlotViewerData } from './elements/elements';
 
 @customElement('showcase-element')
 export class ShowcaseElement extends LitElement {
   static styles = css`
-        .showcase {
-            padding: 20px;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            grid-template-rows: repeat(2, 1fr);
-            gap: 20px;
-        }
-        .showcase-item {
-          display: grid;
-          place-items: center;
-        }
-    `;
+    .showcase {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .showcase-item {
+      display: grid;
+      place-items: center;
+    }
+  `;
 
   @state()
   bottomNavMenuItems: BottomNavMenuItem[] = [
     {
       icon: 'door_sliding',
-      isActive: true
+      isActive: true,
     },
     {
       icon: 'shopping_basket',
-      isActive: false
+      isActive: false,
     },
     {
       icon: 'margin',
-      isActive: false
+      isActive: false,
     },
     {
       icon: 'dns',
-      isActive: false
-    }
-  ]
+      isActive: false,
+    },
+  ];
 
   slotViewerData: SlotViewerData = {
     date: moment(),
-    slots: [true, true, false, true, false, true, true, false, true, false, false, true, true, true, true, false, true, false, true, true, true, false, false, true]
-  }
-
-  playInterval: any;
+    slots: [true, true, false, true, false, true, true, false, true, false, false, true, true, true, true, false, true, false, true, true, true, false, false, true],
+  };
 
   audioMessageData: AudioMessageData = {
     duration: 60,
     elapsed: 0,
-    levels: [
-      1, 1, 2, 5, 3, 2, 5, 4, 4, 6, 3, 7, 8, 4, 8, 6, 7, 6, 4, 2, 5, 4, 4, 6, 3, 7, 3, 1, 3, 2, 3, 5, 6, 8, 4, 3, 3, 5, 1, 2, 2, 2, 1, 1
-    ],
-    isPlaying: false
-  } as AudioMessageData
+    levels: [1, 1, 2, 5, 3, 2, 5, 4, 4, 6, 3, 7, 8, 4, 8, 6, 7, 6, 4, 2, 5, 4, 4, 6, 3, 7, 3, 1, 3, 2, 3, 5, 6, 8, 4, 3, 3, 5, 1, 2, 2, 2, 1, 1],
+    isPlaying: false,
+  } as AudioMessageData;
 
-  imageUrl = "https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+  imageUrl = 'https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2';
 
   render() {
     return html`
@@ -73,7 +69,7 @@ export class ShowcaseElement extends LitElement {
           <audio-message @playToggle=${this._handlePlayToggle} .audioMessageData=${this.audioMessageData}></audio-message>
         </div>
       </div>
-    `
+    `;
   }
 
   private _handlePlayToggle(event: CustomEvent) {
@@ -81,21 +77,21 @@ export class ShowcaseElement extends LitElement {
   }
 
   private _handleCardClick(event: Event) {
-    console.log('card click', event)
+    console.log('card click', event);
   }
 
   private _handleAddClick(event: Event) {
-    console.log('add click', event)
+    console.log('add click', event);
   }
 
   private _handleBottomNavActiveMenuItemChange(event: CustomEvent) {
-    console.log('handleBottomNavActiveMenuItemChange', event)
-    this.bottomNavMenuItems = [...this.bottomNavMenuItems.map((menuItem, i) => ({...menuItem, isActive: i === +event.detail.activeItemIndex}))]
+    console.log('handleBottomNavActiveMenuItemChange', event);
+    this.bottomNavMenuItems = [...this.bottomNavMenuItems.map((menuItem, i) => ({ ...menuItem, isActive: i === +event.detail.activeItemIndex }))];
   }
 }
 
 declare global {
   interface HTMLElementTagNameMap {
-    'showcase-element': ShowcaseElement
+    'showcase-element': ShowcaseElement;
   }
 }
