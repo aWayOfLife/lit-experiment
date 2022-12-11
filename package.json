@@ -1,13 +1,13 @@
 {
   "name": "lit-experiment",
-  "private": true,
+  "private": false,
   "version": "0.0.0",
   "type": "module",
-  "main": "dist/showcase-element.es.js",
+  "main": "dist/index.es.js",
   "exports": {
-    ".": "./dist/showcase-element.es.js"
+    ".": "./dist/index.es.js"
   },
-  "types": "types/showcase-element.d.ts",
+  "types": "types/index.d.ts",
   "files": [
     "dist",
     "types"
@@ -18,11 +18,11 @@
     "lint": "eslint . --ext .ts,.tsx"
   },
   "dependencies": {
-    "lit": "^2.4.0",
     "moment": "^2.29.4",
     "prettier": "^2.8.1"
   },
   "devDependencies": {
+    "lit": "^2.4.0",
     "typescript": "^4.6.4",
     "vite": "^3.2.3",
     "@typescript-eslint/eslint-plugin": "^5.46.0",
