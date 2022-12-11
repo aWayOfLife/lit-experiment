@@ -15,8 +15,9 @@ export class AudioMessageElement extends LitElement {
     @property({type: Object})
     audioMessageData: AudioMessageData | undefined;
 
+    timer: any;
+
     render() {
-        console.log(this.audioMessageData);
         return html`
             <div class='audio-message'>
                 <action-button @click=${this._handlePlayToggle} buttonIcon=${this.audioMessageData?.isPlaying ? 'pause': 'play_arrow'}></action-button>
@@ -38,6 +39,19 @@ export class AudioMessageElement extends LitElement {
     private _handlePlayToggle(event: Event) {
         event.stopPropagation()
         this.dispatchEvent(new CustomEvent('playToggle'))
+        if (this.audioMessageData?.isPlaying) {
+            clearInterval(this.timer);
+        } else {
+            this.timer = setInterval(() => {
+                this.audioMessageData = { ...this.audioMessageData, elapsed: (this.audioMessageData?.elapsed ?? 0) + 1}
+                if ((this.audioMessageData?.elapsed ?? 0) >= (this.audioMessageData?.duration ?? 0)) {
+                    clearInterval(this.timer)
+                    this.audioMessageData = { ...this.audioMessageData, elapsed: 0}
+                    this.audioMessageData = { ...this.audioMessageData, isPlaying: !this.audioMessageData?.isPlaying}
+                }
+            }, 100)
+        }
+        this.audioMessageData = { ...this.audioMessageData, isPlaying: !this.audioMessageData?.isPlaying}
     }
 
     private _getWave(level: number, index: number) {

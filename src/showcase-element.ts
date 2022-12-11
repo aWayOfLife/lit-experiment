@@ -78,20 +78,6 @@ export class ShowcaseElement extends LitElement {
 
   private _handlePlayToggle(event: CustomEvent) {
     console.log('playToggle', event);
-    if (this.audioMessageData.isPlaying) {
-      clearInterval(this.playInterval);
-      this.playInterval = null;
-      this.audioMessageData = {...this.audioMessageData, isPlaying: false}
-    } else {
-      this.audioMessageData = {...this.audioMessageData, isPlaying: true}
-      this.playInterval = setInterval(() => {
-        this.audioMessageData = {...this.audioMessageData, elapsed: ((this.audioMessageData.elapsed || 0) + 1) }
-        if (this.audioMessageData.elapsed || 0 >= (this.audioMessageData.duration || 1)) {
-          clearInterval(this.playInterval)
-          this.audioMessageData = {...this.audioMessageData, elapsed: 0 }
-        }
-      }, 200)
-    }
   }
 
   private _handleCardClick(event: Event) {
