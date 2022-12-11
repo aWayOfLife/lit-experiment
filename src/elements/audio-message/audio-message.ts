@@ -53,11 +53,7 @@ export class AudioMessageElement extends LitElement {
   }
 
   private _getWave(level: number, index: number) {
-    return svg`
-                <rect key=${index} class='wave' x="${index * 6}" y="${(42 - this._getWaveHeightFromLevel(level)) / 2}px" fill="#ffffff" width="4px" height="${this._getWaveHeightFromLevel(
-      level,
-    )}px" rx="2"/>
-            `;
+    return svg`<rect key=${index} class='wave' x="${index * 6}" y="${(42 - this._getWaveHeightFromLevel(level)) / 2}px" fill="#ffffff" width="4px" height="${this._getWaveHeightFromLevel(level)}px" rx="2"/>`;
   }
 
   private _getPercentageElapsed(duration: number, elapsed: number) {

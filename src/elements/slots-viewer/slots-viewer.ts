@@ -28,7 +28,7 @@ export class SlotsViewerElement extends LitElement {
         <span class="slot-divider ${i % 2 === 0 ? 'even' : 'odd'}" key=${i}></span>
         <div class="slot-details" key=${i}>
           <div class="slot-indicator ${isBooked ? 'booked' : ''}"></div>
-          ${i % 2 === 0 ? html` <div class="slot-hour">${i}</div> ` : null}
+          ${i % 2 === 0 ? html`<div class="slot-hour">${i}</div>` : null}
         </div>
       </div>
     `;
