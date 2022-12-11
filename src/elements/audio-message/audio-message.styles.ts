@@ -19,8 +19,7 @@ export const audioMessageStyles = css`
     }
     .wave {
         width: 4px;
-        height: 42px;
-        background-color: #2caffe;
+        max-height: 42px;
         border-radius: 2px;
     }
 `
