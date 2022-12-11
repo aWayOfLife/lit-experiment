@@ -1,39 +1,57 @@
-import { LitElement, html } from 'lit'
-import { customElement } from 'lit/decorators.js'
+import { LitElement, html, svg } from 'lit'
+import { customElement, property } from 'lit/decorators.js'
 import { audioMessageStyles } from './audio-message.styles'
-import { styleMap } from 'lit/directives/style-map.js';
 
-
+export interface AudioMessageData {
+    duration?: number;
+    elapsed?: number;
+    levels?: number[];
+    isPlaying?: boolean;
+}
 @customElement('audio-message')
 export class AudioMessageElement extends LitElement {
     static styles = [audioMessageStyles]
-    level = [
-        1, 1, 2, 5, 3, 2, 5, 4, 4, 6, 3, 7, 8, 4, 8, 6, 7, 6, 4, 2, 3, 1, 3, 2, 3, 5, 6, 8, 4, 3, 3, 5, 1, 2, 2, 2, 1, 1
-    ]
+
+    @property({type: Object})
+    audioMessageData: AudioMessageData | undefined;
+
     render() {
+        console.log(this.audioMessageData);
         return html`
             <div class='audio-message'>
-                <action-button buttonIcon='play_arrow'></action-button>
+                <action-button @click=${this._handlePlayToggle} buttonIcon=${this.audioMessageData?.isPlaying ? 'pause': 'play_arrow'}></action-button>
                 <div class='waveform-container'>
-                    <div class='waveform-background'></div>
-                    <div class='waveform-progress'></div>
-                    <div class='waveform'>
-                    ${this.level.map((level:number, i:number)=> this._getWave(level, i))}
-                    </div>
+                    <svg height="42px" width="100%">
+                        <rect x="0" y="0" stroke="none" fill="#cccccc" width="100%" height="100%"/>
+                        <rect x="0" y="0" stroke="none" fill="#2caffe" width="${this._getPercentageElapsed(this.audioMessageData?.duration || 1, this.audioMessageData?.elapsed || 0)}%" height="100%"/>
+                        <defs>
+                            <clipPath class="waveform" id="waveformPath">
+                                ${this.audioMessageData?.levels?.map((level:number, i:number)=> this._getWave(level, i))}
+                            </clipPath>
+                        </defs>
+                    </svg>
                 </div>
-
             </div>
         `
     }
 
+    private _handlePlayToggle(event: Event) {
+        event.stopPropagation()
+        this.dispatchEvent(new CustomEvent('playToggle'))
+    }
+
     private _getWave(level: number, index: number) {
-            return html`
-                <div key=${index} class='wave' style=${styleMap(this._getWaveHeightFromLevel(level))}></div>
+            return svg`
+                <rect key=${index} class='wave' x="${index*6}" y="${(42 - this._getWaveHeightFromLevel(level))/2}px" fill="#ffffff" width="4px" height="${this._getWaveHeightFromLevel(level)}px" rx="2"/>
             `   
     }
 
+    private _getPercentageElapsed(duration: number, elapsed: number) {
+        return (elapsed/duration) * 100
+    }
+
     private _getWaveHeightFromLevel(level: number) {
-        return { height: `${(level/8) * 42}px`}
+        return (level/8) * 42;
     }
 }
 
