@@ -97,6 +97,9 @@ export class ShowcaseElement extends LitElement {
             <audio-message @playToggle=${this._handlePlayToggle} .audioMessageData=${this.audioMessageData}></audio-message>
             <bottom-nav .menuItems=${this.bottomNavMenuItems} @bottomNavActiveMenuItemChange=${this._handleBottomNavActiveMenuItemChange}></bottom-nav>
           </div>
+          <div class="showcase-item">
+            <smart-calendar></smart-calendar>
+          </div>
         </div>
       </div>
     `;
