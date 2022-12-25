@@ -92,11 +92,11 @@ export class ShowcaseElement extends LitElement {
           <div class="showcase-item">
             <user-card name="Katrina Fox" @cardClick=${this._handleCardClick} @addClick=${this._handleAddClick} designation="Senior Frontend Developer" imageUrl=${this.imageUrl}></user-card>
           </div>
-          <div class="showcase-item">
+          <!-- <div class="showcase-item">
             <slots-viewer .slotViewerData=${this.slotViewerData}></slots-viewer>
             <audio-message @playToggle=${this._handlePlayToggle} .audioMessageData=${this.audioMessageData}></audio-message>
             <bottom-nav .menuItems=${this.bottomNavMenuItems} @bottomNavActiveMenuItemChange=${this._handleBottomNavActiveMenuItemChange}></bottom-nav>
-          </div>
+          </div> -->
           <div class="showcase-item">
             <smart-calendar></smart-calendar>
           </div>
