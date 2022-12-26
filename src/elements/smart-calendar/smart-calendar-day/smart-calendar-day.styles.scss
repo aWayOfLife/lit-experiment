@@ -1,0 +1,30 @@
+.smart-calendar-day {
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 2px solid #eeeeee;
+  font-size: 14px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  &.past-day {
+    background-color: transparent;
+  }
+
+  &.future-day {
+    background-color: white;
+  }
+
+  &.current-day {
+    border-color: #2caffe;
+  }
+
+  &.selected-day {
+    border-color: #2caffe;
+    background-color: #2caffe;
+    color: white;
+  }
+  &.activity-day {
+    background-color: #c1ec56;
+  }
+}
