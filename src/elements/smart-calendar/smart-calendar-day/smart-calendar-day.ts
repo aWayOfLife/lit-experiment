@@ -1,7 +1,7 @@
 import { LitElement, html, unsafeCSS } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import smartCalendarDaystyles from './smart-calendar-day.styles.scss?inline';
-import { format, isAfter, isBefore, isToday, startOfDay, startOfToday } from 'date-fns';
+import { format, isAfter, isBefore, isToday, startOfToday } from 'date-fns';
 
 @customElement('smart-calendar-day')
 export class SmartCalendarDayElement extends LitElement {
