@@ -16,7 +16,6 @@ export class SmartCalendarDayElement extends LitElement {
   isActivityDay = false;
 
   render() {
-    console.log(isToday(this.day))
     return html` 
         <div class="smart-calendar-day ${this.getClasses(this.day)}" @click=${() => this.handleDayClick(this.day)}>
             ${format(this.day, 'd')}
