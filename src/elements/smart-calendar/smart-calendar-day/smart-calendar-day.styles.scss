@@ -30,5 +30,13 @@
     border: 2px solid #eeeeee;
     background-color: #c1ec56;
     color: #202020;
+    position: relative;
+
+    svg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translateX(-50%) translateY(-50%);
+    }
   }
 }
