@@ -18,8 +18,12 @@ export class SmartCalendarElement extends LitElement {
   @state()
   smartCalendarDays: SmartCalendarDate[] = [];
 
-  render() {
+  connectedCallback() {
+    super.connectedCallback();
     this.smartCalendarDays = eachDayOfInterval({ start: startOfMonth(this.today), end: endOfMonth(this.today) }).map((day) => ({ day, isSelectedDay: false, isActivityDay: false }));
+  }
+
+  render() {
     return html`
       <div class="smart-calendar">
         <div class="calendar-header">
@@ -53,7 +57,6 @@ export class SmartCalendarElement extends LitElement {
 
   handleDayClick(event: CustomEvent) {
     this.smartCalendarDays = [...this.smartCalendarDays.map((day) => ({ ...day, isSelectedDay: isSameDay(day.day, event.detail.day) }))];
-    console.log(this.smartCalendarDays);
   }
 }
 
