@@ -1,7 +1,7 @@
 import { LitElement, html, css } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import moment from 'moment';
-import { AudioMessageData, BottomNavMenuItem, SlotViewerData } from './elements/elements';
+import { AudioMessageData, BottomNavMenuItem, ReactiveObject, SlotViewerData } from './elements/elements';
 
 @customElement('showcase-element')
 export class ShowcaseElement extends LitElement {
@@ -81,6 +81,31 @@ export class ShowcaseElement extends LitElement {
 
   imageUrl = 'https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2';
 
+  @state()
+  reactiveList = ['red', 'green', 'blue'];
+
+  @state()
+  reactiveObjectList: ReactiveObject[] = [
+    {
+      id: 1,
+      color: 'red',
+    },
+    {
+      id: 2,
+      color: 'green',
+    },
+    {
+      id: 2,
+      color: 'blue',
+    },
+  ];
+
+  @state()
+  reactiveObject: ReactiveObject = {
+    id: 6,
+    color: 'purple',
+  };
+
   render() {
     return html`
       <div class="showcase-wrapper">
@@ -93,17 +118,24 @@ export class ShowcaseElement extends LitElement {
             <user-card name="Katrina Fox" @cardClick=${this._handleCardClick} @addClick=${this._handleAddClick} designation="Senior Frontend Developer" imageUrl=${this.imageUrl}></user-card>
           </div> -->
           <div class="showcase-item">
-            <smart-calendar></smart-calendar>
+            <reactive-list .list=${this.reactiveList} .objectList=${this.reactiveObjectList} .object=${this.reactiveObject}></reactive-list>
+            <button @click=${this.handleClick}>Click</button>
           </div>
           <div class="showcase-item">
             <slots-viewer .slotViewerData=${this.slotViewerData}></slots-viewer>
             <audio-message @playToggle=${this._handlePlayToggle} .audioMessageData=${this.audioMessageData}></audio-message>
             <bottom-nav .menuItems=${this.bottomNavMenuItems} @bottomNavActiveMenuItemChange=${this._handleBottomNavActiveMenuItemChange}></bottom-nav>
           </div>
-
         </div>
       </div>
     `;
+  }
+
+  private handleClick() {
+    console.log('click');
+    // this.reactiveList = [...this.reactiveList, 'yellow'];
+    this.reactiveObjectList = [...this.reactiveObjectList.map((item) => ({ ...item, color: item?.color?.toUpperCase() }))];
+    this.reactiveObject = { ...this.reactiveObject, color: 'indigo' };
   }
 
   private _handlePlayToggle(event: CustomEvent) {
