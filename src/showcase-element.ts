@@ -2,6 +2,7 @@ import { LitElement, html, css } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import moment from 'moment';
 import { AudioMessageData, BottomNavMenuItem, SlotViewerData } from './elements/elements';
+import { startOfToday, sub } from 'date-fns';
 
 @customElement('showcase-element')
 export class ShowcaseElement extends LitElement {
@@ -46,6 +47,16 @@ export class ShowcaseElement extends LitElement {
       }
     }
   `;
+
+  connectedCallback() {
+    super.connectedCallback();
+    setTimeout(() => {
+      this.activityDays = [sub(startOfToday(), { days: 21 }), sub(startOfToday(), { days: 24 }), sub(startOfToday(), { days: 25 }), sub(startOfToday(), { days: 14 }), sub(startOfToday(), { days: 15 })];
+    }, 500);
+  }
+
+  @state()
+  activityDays: Date[] = [];
 
   @state()
   bottomNavMenuItems: BottomNavMenuItem[] = [
@@ -93,14 +104,13 @@ export class ShowcaseElement extends LitElement {
             <user-card name="Katrina Fox" @cardClick=${this._handleCardClick} @addClick=${this._handleAddClick} designation="Senior Frontend Developer" imageUrl=${this.imageUrl}></user-card>
           </div> -->
           <div class="showcase-item">
-            <smart-calendar></smart-calendar>
+            <smart-calendar .activityDays=${this.activityDays}></smart-calendar>
           </div>
           <div class="showcase-item">
             <slots-viewer .slotViewerData=${this.slotViewerData}></slots-viewer>
             <audio-message @playToggle=${this._handlePlayToggle} .audioMessageData=${this.audioMessageData}></audio-message>
             <bottom-nav .menuItems=${this.bottomNavMenuItems} @bottomNavActiveMenuItemChange=${this._handleBottomNavActiveMenuItemChange}></bottom-nav>
           </div>
-
         </div>
       </div>
     `;

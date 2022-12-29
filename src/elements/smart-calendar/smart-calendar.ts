@@ -1,5 +1,5 @@
-import { LitElement, html, unsafeCSS } from 'lit';
-import { customElement, state } from 'lit/decorators.js';
+import { LitElement, PropertyValues, html, unsafeCSS } from 'lit';
+import { customElement, property, state } from 'lit/decorators.js';
 import smartCalendarstyles from './smart-calendar.styles.scss?inline';
 import { add, eachDayOfInterval, endOfMonth, format, getDay, isSameDay, startOfMonth, startOfToday, sub } from 'date-fns';
 
@@ -21,9 +21,24 @@ export class SmartCalendarElement extends LitElement {
   @state()
   smartCalendarDays: SmartCalendarDate[] = [];
 
+  @property({
+    type: Array,
+    attribute: true,
+    hasChanged(value: Date[], oldValue: Date[]) {
+      return value?.length !== oldValue?.length;
+    },
+  })
+  activityDays: Date[] = [];
+
   connectedCallback() {
     super.connectedCallback();
     this.setSmartCalendarDays();
+  }
+
+  willUpdate(changedProperties: PropertyValues<this>) {
+    if (changedProperties.has('activityDays') || changedProperties.has('smartCalendarDays')) {
+      this.mapActivityDays();
+    }
   }
 
   render() {
@@ -77,6 +92,10 @@ export class SmartCalendarElement extends LitElement {
     const unshiftBasedOnStartingDay = new Array(getDay(this.firstDayOfMonth)).fill(undefined);
     const calendarDays: SmartCalendarDate[] = eachDayOfInterval({ start: this.firstDayOfMonth, end: endOfMonth(this.firstDayOfMonth) }).map((day) => ({ day, isSelectedDay: this.selectedDay ? isSameDay(day, this.selectedDay as Date) : false, isActivityDay: false }));
     this.smartCalendarDays = [...unshiftBasedOnStartingDay.concat(calendarDays)];
+  }
+
+  mapActivityDays() {
+    this.smartCalendarDays = [...this.smartCalendarDays.map((day) => (day ? { ...day, isActivityDay: !!this.activityDays.find((activityDay) => isSameDay(activityDay, day.day)) } : undefined))] as unknown as SmartCalendarDate[];
   }
 }
 
