@@ -2,7 +2,7 @@ import { LitElement, html, css } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import moment from 'moment';
 import { AudioMessageData, BottomNavMenuItem, SlotViewerData } from './elements/elements';
-import { startOfToday, sub } from 'date-fns';
+import { add, startOfMonth, startOfToday } from 'date-fns';
 
 @customElement('showcase-element')
 export class ShowcaseElement extends LitElement {
@@ -50,8 +50,9 @@ export class ShowcaseElement extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
+    const firstDayOfMonth = startOfMonth(startOfToday());
     setTimeout(() => {
-      this.activityDays = [sub(startOfToday(), { days: 21 }), sub(startOfToday(), { days: 24 }), sub(startOfToday(), { days: 25 }), sub(startOfToday(), { days: 14 }), sub(startOfToday(), { days: 15 })];
+      this.activityDays = [add(firstDayOfMonth, { days: 4 }), add(firstDayOfMonth, { days: 5 }), add(firstDayOfMonth, { days: 14 }), add(firstDayOfMonth, { days: 19 }), add(firstDayOfMonth, { days: 20 })];
     }, 500);
   }
 
