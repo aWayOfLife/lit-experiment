@@ -9,8 +9,14 @@
   display: grid;
   place-items: center;
   cursor: pointer;
+
   &.past-day {
     background-color: transparent;
+  }
+
+  &.blank-day {
+    pointer-events: none;
+    border: none;
   }
 
   &.future-day {
@@ -34,9 +40,9 @@
     position: relative;
 
     svg {
-        position: absolute;
-        top: 50%;
-        left: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
     }
   }
 }
