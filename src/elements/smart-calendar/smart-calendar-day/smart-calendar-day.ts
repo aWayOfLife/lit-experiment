@@ -56,8 +56,8 @@ export class SmartCalendarDayElement extends LitElement {
   }
 
   getRotation() {
-    const randomRotation = +Object.values(Rotation)[Math.floor(Math.random() * Object.values(Rotation).length)];
-    return randomRotation;
+    // const randomRotation = +Object.values(Rotation)[Math.floor(Math.random() * Object.values(Rotation).length)];
+    return Rotation.Default;
   }
 
   handleDayClick(day: Date) {
