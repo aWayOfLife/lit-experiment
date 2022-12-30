@@ -2,6 +2,8 @@ import { LitElement } from 'lit';
 import { AudioMessageData, BottomNavMenuItem, SlotViewerData } from './elements/elements';
 export declare class ShowcaseElement extends LitElement {
     static styles: import("lit").CSSResult;
+    connectedCallback(): void;
+    activityDays: Date[];
     bottomNavMenuItems: BottomNavMenuItem[];
     slotViewerData: SlotViewerData;
     audioMessageData: AudioMessageData;
