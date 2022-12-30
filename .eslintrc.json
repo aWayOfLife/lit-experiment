@@ -7,7 +7,8 @@
         "paths": ["src"],
         "extensions": [".js", ".jsx", ".ts", ".tsx"]
       }
-    }
+    },
+    "import/ignore": ["*.scss"]
   },
   "rules": {
     // Add your own rules here to override ones from the extended configs.
